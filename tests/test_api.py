@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 from backend.app.main import app
 from backend.app.db.db_service import (
     DatabasePersistenceError,
+    init_db,
     save_prediction,
     save_predictions,
 )
@@ -16,6 +17,11 @@ from backend.app.schemas import (
 )
 
 client = TestClient(app)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def initialize_test_database():
+    init_db()
 
 
 def _prediction(customer_id):
