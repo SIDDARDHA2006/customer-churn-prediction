@@ -7,7 +7,7 @@
 [![SHAP](https://img.shields.io/badge/SHAP-0.46+-ff69b4.svg)](https://shap.readthedocs.io/)
 [![Tailwind CSS 4](https://img.shields.io/badge/TailwindCSS-4.0-38bdf8.svg)](https://tailwindcss.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791.svg)](https://www.postgresql.org/)
-[![Tests Passing](https://img.shields.io/badge/Tests-20%2F20%20Passing-brightgreen.svg)](tests/)
+[![CI](https://github.com/SIDDARDHA2006/customer-churn-prediction/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SIDDARDHA2006/customer-churn-prediction/actions/workflows/ci.yml)
 
 RetainIQ is an enterprise-grade Customer Churn Prediction and Retention Analytics platform. It translates machine learning classifications into actionable business interventions using game-theoretic SHAP (SHapley Additive exPlanations), individualized retention playbooks, and localized Indian currency financial metrics.
 
@@ -289,34 +289,12 @@ The application formats all financial metrics according to Indian numbering and 
 
 ## 11. Automated Testing & Verification
 
-The project includes an end-to-end automated test suite in `tests/`:
+Run the backend test suite from the repository root:
 ```bash
-PYTHONPATH=. .venv/bin/pytest -v tests/
+PYTHONPATH=. .venv/bin/pytest -q tests/
 ```
-```
-tests/test_api.py::test_health_endpoint PASSED                           [  5%]
-tests/test_api.py::test_predict_single_endpoint_valid PASSED             [ 10%]
-tests/test_api.py::test_predict_single_endpoint_invalid_input PASSED     [ 15%]
-tests/test_api.py::test_predict_batch_endpoint PASSED                    [ 20%]
-tests/test_api.py::test_analytics_overview_endpoint PASSED               [ 25%]
-tests/test_api.py::test_analytics_breakdown_endpoint PASSED              [ 30%]
-tests/test_api.py::test_model_performance_endpoint PASSED                [ 35%]
-tests/test_api.py::test_model_comparison_endpoint PASSED                 [ 40%]
-tests/test_api.py::test_database_stats_endpoint PASSED                   [ 45%]
-tests/test_api.py::test_database_predictions_endpoint PASSED             [ 50%]
-tests/test_api.py::test_frontend_dist_served PASSED                      [ 55%]
-tests/test_model.py::test_model_loaded_and_healthy PASSED                [ 60%]
-tests/test_model.py::test_single_customer_prediction PASSED              [ 65%]
-tests/test_model.py::test_batch_customer_prediction PASSED               [ 70%]
-tests/test_model.py::test_risk_level_mapping PASSED                      [ 75%]
-tests/test_model.py::test_inference_on_unseen_raw_records PASSED         [ 80%]
-tests/test_preprocessing.py::test_clean_raw_dataset PASSED               [ 85%]
-tests/test_preprocessing.py::test_prepare_raw_input_handles_missing_total_charges PASSED [ 90%]
-tests/test_preprocessing.py::test_feature_engineering_transformer PASSED [ 95%]
-tests/test_preprocessing.py::test_preprocessor_produces_54_features PASSED [100%]
 
-======================== 20 passed, 1 warning in 1.45s =========================
-```
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs the backend tests, frontend dependency audit, and frontend production build on pushes and pull requests targeting `main`. The CI badge above reflects the latest workflow status.
 
 ---
 
@@ -332,15 +310,16 @@ tests/test_preprocessing.py::test_preprocessor_produces_54_features PASSED [100%
 # 1. Clone and enter repository
 cd customer-churn-prediction
 
-# 2. Activate python virtual environment
+# 2. Create and activate a Python virtual environment
+python -m venv .venv
 source .venv/bin/activate
 
 # 3. Install Python dependencies
 pip install -r requirements.txt
 
-# 4. Install Frontend dependencies and build SPA
+# 4. Install locked frontend dependencies and build SPA
 cd frontend
-npm install
+npm ci
 npm run build
 cd ..
 ```
@@ -359,6 +338,8 @@ npm run dev
 - **FastAPI Swagger Docs**: `http://127.0.0.1:8001/docs`
 - **ReDoc Interactive Docs**: `http://127.0.0.1:8001/redoc`
 
+For a deployed frontend, set `CORS_ORIGINS` to a comma-separated list of trusted origins (for example, `https://dashboard.example.com`). Wildcard origins are not accepted.
+
 ---
 
 ## 13. Directory Structure
@@ -367,12 +348,14 @@ npm run dev
 customer-churn-prediction/
 ├── backend/
 │   └── app/
-│       ├── __init__.py
 │       ├── main.py                     # FastAPI entry point & SPA mount
 │       ├── config.py                   # Configuration & artifact paths
-│       ├── database.py                 # PostgreSQL engine & session pool
-│       ├── models.py                   # SQLAlchemy ORM models
 │       ├── schemas.py                  # Pydantic request/response models
+│       ├── db/
+│       │   ├── __init__.py
+│       │   ├── database.py             # SQLAlchemy engine & session pool
+│       │   ├── db_service.py           # Database persistence and queries
+│       │   └── models.py               # SQLAlchemy ORM models
 │       ├── routers/
 │       │   ├── health.py               # Health check endpoint
 │       │   ├── predict.py              # Single & batch prediction endpoints

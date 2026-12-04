@@ -60,7 +60,7 @@ async def global_exception_handler(request: Request, exc: Exception):
     logger.error("Unhandled error processing %s: %s", request.url.path, str(exc), exc_info=True)
     return JSONResponse(
         status_code=500,
-        content={"error": "InternalServerError", "message": str(exc)},
+        content={"error": "InternalServerError", "message": "An internal server error occurred."},
     )
 
 # Include Routers

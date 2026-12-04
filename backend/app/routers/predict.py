@@ -1,4 +1,5 @@
 """Prediction endpoints router for single and batch customer evaluations."""
+import logging
 from typing import List, Dict, Any
 from fastapi import APIRouter, HTTPException, status
 from backend.app.schemas import (
@@ -9,9 +10,15 @@ from backend.app.schemas import (
 )
 from backend.app.services.model_service import ModelService
 from backend.app.services.analytics_service import AnalyticsService
-from backend.app.db.db_service import save_prediction, save_batch_job
+from backend.app.db.db_service import (
+    DatabasePersistenceError,
+    save_prediction,
+    save_predictions,
+    save_batch_job,
+)
 
 router = APIRouter(prefix="/api/predict", tags=["Predictions & Inference"])
+logger = logging.getLogger("churn.predict")
 
 
 @router.post("", response_model=SinglePredictionResponse, summary="Predict Churn for Single Customer")
@@ -23,14 +30,19 @@ def predict_single_customer(customer: CustomerInput):
     try:
         service = ModelService.get_instance()
         resp = service.predict_single(customer)
-        # Asynchronously / reliably persist to database
         save_prediction(resp.customerID, resp.model_dump())
         return resp
+    except DatabasePersistenceError as e:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Prediction persistence failed; please retry.",
+        ) from e
     except Exception as e:
+        logger.exception("Prediction inference failed")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Inference error: {str(e)}"
-        )
+            detail="Prediction could not be completed.",
+        ) from e
 
 
 @router.post("/batch", response_model=BatchPredictionResponse, summary="Batch Customer Churn Prediction")
@@ -42,17 +54,20 @@ def predict_batch_customers(batch_input: BatchCustomerInput):
     try:
         service = ModelService.get_instance()
         resp = service.predict_batch(batch_input.customers)
-        # Persist batch job to database
         save_batch_job(resp.summary.model_dump())
-        # Persist individual predictions
-        for p in resp.predictions[:50]:
-            save_prediction(p.customerID, p.model_dump())
+        save_predictions([(p.customerID, p.model_dump()) for p in resp.predictions])
         return resp
+    except DatabasePersistenceError as e:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Batch results could not be fully saved; a batch summary may already be stored.",
+        ) from e
     except Exception as e:
+        logger.exception("Batch prediction failed")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Batch inference error: {str(e)}"
-        )
+            detail="Batch prediction could not be completed.",
+        ) from e
 
 
 @router.get("/samples", summary="Get Predefined Customer Archetypes")

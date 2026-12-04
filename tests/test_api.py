@@ -2,8 +2,36 @@
 import pytest
 from fastapi.testclient import TestClient
 from backend.app.main import app
+from backend.app.db.db_service import (
+    DatabasePersistenceError,
+    save_prediction,
+    save_predictions,
+)
+from backend.app.routers import health as health_router
+from backend.app.routers import predict as predict_router
+from backend.app.schemas import (
+    BatchPredictionResponse,
+    BatchPredictionSummary,
+    SinglePredictionResponse,
+)
 
 client = TestClient(app)
+
+
+def _prediction(customer_id):
+    return SinglePredictionResponse(
+        customerID=customer_id,
+        churn_prediction=0,
+        churn_label="Retained",
+        churn_probability=0.1,
+        retention_probability=0.9,
+        risk_level="Low",
+        risk_color="#10b981",
+        increasing_risk_factors=[],
+        decreasing_risk_factors=[],
+        recommended_actions=[],
+        confidence_score=90.0,
+    )
 
 
 def test_health_endpoint():
@@ -58,6 +86,99 @@ def test_predict_single_endpoint_invalid_input():
     assert res.status_code == 422
 
 
+def test_save_prediction_raises_when_database_write_fails():
+    class FailingSession:
+        def add(self, record):
+            raise RuntimeError("sensitive database detail")
+
+        def rollback(self):
+            pass
+
+    with pytest.raises(DatabasePersistenceError, match="Could not persist prediction"):
+        save_prediction("TEST-DB-FAIL", {}, db=FailingSession())
+
+
+def test_save_predictions_commits_the_full_batch_once():
+    class RecordingSession:
+        def __init__(self):
+            self.records = []
+            self.commits = 0
+
+        def add_all(self, records):
+            self.records.extend(records)
+
+        def commit(self):
+            self.commits += 1
+
+        def rollback(self):
+            pass
+
+    session = RecordingSession()
+    predictions = [(f"BATCH-{index}", {}) for index in range(51)]
+
+    save_predictions(predictions, db=session)
+
+    assert len(session.records) == 51
+    assert session.commits == 1
+
+
+def test_predict_single_returns_service_unavailable_when_persistence_fails(monkeypatch):
+    class StubModelService:
+        def predict_single(self, customer):
+            return _prediction(customer.customerID)
+
+    def fail_persistence(*args):
+        raise DatabasePersistenceError("sensitive database detail")
+
+    monkeypatch.setattr(
+        predict_router.ModelService,
+        "get_instance",
+        staticmethod(lambda: StubModelService()),
+    )
+    monkeypatch.setattr(predict_router, "save_prediction", fail_persistence)
+
+    res = client.post("/api/predict", json={"customerID": "TEST-DB-FAIL"})
+
+    assert res.status_code == 503
+    assert res.json()["detail"] == "Prediction persistence failed; please retry."
+    assert "sensitive database detail" not in res.text
+
+
+def test_predict_does_not_expose_inference_exception(monkeypatch):
+    class FailingModelService:
+        def predict_single(self, customer):
+            raise RuntimeError("sensitive inference detail")
+
+    monkeypatch.setattr(
+        predict_router.ModelService,
+        "get_instance",
+        staticmethod(lambda: FailingModelService()),
+    )
+
+    res = client.post("/api/predict", json={"customerID": "TEST-ERROR"})
+
+    assert res.status_code == 500
+    assert res.json()["detail"] == "Prediction could not be completed."
+    assert "sensitive inference detail" not in res.text
+
+
+def test_global_exception_handler_does_not_expose_exception(monkeypatch):
+    def fail_health_check():
+        raise RuntimeError("sensitive health detail")
+
+    monkeypatch.setattr(
+        health_router.ModelService,
+        "get_instance",
+        staticmethod(fail_health_check),
+    )
+
+    res = TestClient(app, raise_server_exceptions=False).get("/api/health")
+
+    assert res.status_code == 500
+    assert res.json()["message"] == "An internal server error occurred."
+    assert "sensitive health detail" not in res.text
+
+
 def test_predict_batch_endpoint():
     payload = {
         "customers": [
@@ -80,6 +201,103 @@ def test_predict_batch_endpoint():
     data = res.json()
     assert data["summary"]["total_records"] == 2
     assert len(data["predictions"]) == 2
+
+
+def test_predict_batch_persists_every_result(monkeypatch):
+    predictions = [_prediction(f"BATCH-{index}") for index in range(51)]
+    batch_result = BatchPredictionResponse(
+        summary=BatchPredictionSummary(
+            total_records=51,
+            predicted_churn_count=0,
+            predicted_retained_count=51,
+            average_churn_probability=0.1,
+            high_risk_count=0,
+        ),
+        predictions=predictions,
+    )
+
+    class StubModelService:
+        def predict_batch(self, customers):
+            return batch_result
+
+    persisted_customer_ids = []
+    monkeypatch.setattr(
+        predict_router.ModelService,
+        "get_instance",
+        staticmethod(lambda: StubModelService()),
+    )
+    monkeypatch.setattr(predict_router, "save_batch_job", lambda summary: None)
+    monkeypatch.setattr(
+        predict_router,
+        "save_predictions",
+        lambda items: persisted_customer_ids.extend(customer_id for customer_id, _ in items),
+    )
+
+    res = client.post(
+        "/api/predict/batch",
+        json={"customers": [{"customerID": f"BATCH-{index}"} for index in range(51)]},
+    )
+
+    assert res.status_code == 200
+    assert len(res.json()["predictions"]) == 51
+    assert len(persisted_customer_ids) == 51
+
+
+def test_predict_batch_returns_service_unavailable_when_persistence_fails(monkeypatch):
+    class StubModelService:
+        def predict_batch(self, customers):
+            return BatchPredictionResponse(
+                summary=BatchPredictionSummary(
+                    total_records=1,
+                    predicted_churn_count=0,
+                    predicted_retained_count=1,
+                    average_churn_probability=0.1,
+                    high_risk_count=0,
+                ),
+                predictions=[_prediction("BATCH-FAIL")],
+            )
+
+    def fail_persistence(items):
+        raise DatabasePersistenceError("sensitive database detail")
+
+    monkeypatch.setattr(
+        predict_router.ModelService,
+        "get_instance",
+        staticmethod(lambda: StubModelService()),
+    )
+    monkeypatch.setattr(predict_router, "save_batch_job", lambda summary: None)
+    monkeypatch.setattr(predict_router, "save_predictions", fail_persistence)
+
+    res = client.post("/api/predict/batch", json={"customers": [{"customerID": "BATCH-FAIL"}]})
+
+    assert res.status_code == 503
+    assert "sensitive database detail" not in res.text
+
+
+def test_cors_allows_local_frontend_origin():
+    res = client.options(
+        "/api/health",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+
+    assert res.status_code == 200
+    assert res.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_cors_rejects_unconfigured_origin():
+    res = client.options(
+        "/api/health",
+        headers={
+            "Origin": "https://untrusted.example",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+
+    assert res.status_code == 400
+    assert "access-control-allow-origin" not in res.headers
 
 
 def test_analytics_overview_endpoint():

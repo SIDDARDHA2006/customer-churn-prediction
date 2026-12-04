@@ -17,6 +17,10 @@ import json
 logger = logging.getLogger("churn.db_service")
 
 
+class DatabasePersistenceError(RuntimeError):
+    """Raised when prediction data cannot be saved."""
+
+
 def init_db():
     """Initializes tables and optionally seeds reference customers."""
     try:
@@ -54,52 +58,81 @@ def save_prediction(
     customer_id: str,
     prediction_result: Dict[str, Any],
     db: Optional[Session] = None
-) -> Optional[PredictionRecord]:
-    """Persists a single prediction record into the PostgreSQL database."""
+) -> PredictionRecord:
+    """Persists a single prediction record."""
     should_close = False
     if db is None:
         db = SessionLocal()
         should_close = True
 
     try:
-        inc_factors = [
-            f.model_dump() if hasattr(f, "model_dump") else (f if isinstance(f, dict) else dict(f))
-            for f in prediction_result.get("increasing_risk_factors", [])
-        ]
-        dec_factors = [
-            f.model_dump() if hasattr(f, "model_dump") else (f if isinstance(f, dict) else dict(f))
-            for f in prediction_result.get("decreasing_risk_factors", [])
-        ]
-
-        rec = PredictionRecord(
-            customer_id=customer_id,
-            churn_prediction=prediction_result.get("churn_prediction", 0),
-            churn_label=prediction_result.get("churn_label", "Retained"),
-            churn_probability=prediction_result.get("churn_probability", 0.0),
-            retention_probability=prediction_result.get("retention_probability", 1.0),
-            risk_level=prediction_result.get("risk_level", "Low"),
-            confidence_score=prediction_result.get("confidence_score", 0.0),
-            increasing_factors=inc_factors,
-            decreasing_factors=dec_factors,
-            recommended_actions=prediction_result.get("recommended_actions", []),
-        )
+        rec = _make_prediction_record(customer_id, prediction_result)
         db.add(rec)
         db.commit()
         db.refresh(rec)
         return rec
     except Exception as e:
-        logger.error("Error saving prediction for %s: %s", customer_id, str(e))
         db.rollback()
-        return None
+        logger.exception("Error saving prediction for %s", customer_id)
+        raise DatabasePersistenceError("Could not persist prediction") from e
     finally:
         if should_close:
             db.close()
 
 
+def save_predictions(
+    predictions: List[tuple[str, Dict[str, Any]]],
+    db: Optional[Session] = None,
+) -> None:
+    """Persists a batch of predictions in a single transaction."""
+    if not predictions:
+        return
+
+    should_close = False
+    if db is None:
+        db = SessionLocal()
+        should_close = True
+
+    try:
+        records = [_make_prediction_record(customer_id, result) for customer_id, result in predictions]
+        db.add_all(records)
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        logger.exception("Error saving batch of %d predictions", len(predictions))
+        raise DatabasePersistenceError("Could not persist batch predictions") from e
+    finally:
+        if should_close:
+            db.close()
+
+
+def _make_prediction_record(customer_id: str, prediction_result: Dict[str, Any]) -> PredictionRecord:
+    inc_factors = [
+        f.model_dump() if hasattr(f, "model_dump") else (f if isinstance(f, dict) else dict(f))
+        for f in prediction_result.get("increasing_risk_factors", [])
+    ]
+    dec_factors = [
+        f.model_dump() if hasattr(f, "model_dump") else (f if isinstance(f, dict) else dict(f))
+        for f in prediction_result.get("decreasing_risk_factors", [])
+    ]
+    return PredictionRecord(
+        customer_id=customer_id,
+        churn_prediction=prediction_result.get("churn_prediction", 0),
+        churn_label=prediction_result.get("churn_label", "Retained"),
+        churn_probability=prediction_result.get("churn_probability", 0.0),
+        retention_probability=prediction_result.get("retention_probability", 1.0),
+        risk_level=prediction_result.get("risk_level", "Low"),
+        confidence_score=prediction_result.get("confidence_score", 0.0),
+        increasing_factors=inc_factors,
+        decreasing_factors=dec_factors,
+        recommended_actions=prediction_result.get("recommended_actions", []),
+    )
+
+
 def save_batch_job(
     batch_summary: Dict[str, Any],
     db: Optional[Session] = None
-) -> Optional[BatchPredictionJob]:
+) -> BatchPredictionJob:
     """Persists batch job summary into the database."""
     should_close = False
     if db is None:
@@ -119,9 +152,9 @@ def save_batch_job(
         db.refresh(job)
         return job
     except Exception as e:
-        logger.error("Error saving batch prediction job: %s", str(e))
         db.rollback()
-        return None
+        logger.exception("Error saving batch prediction job")
+        raise DatabasePersistenceError("Could not persist batch job") from e
     finally:
         if should_close:
             db.close()

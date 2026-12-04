@@ -26,8 +26,7 @@ HOST = os.getenv("HOST", "127.0.0.1")
 PORT = int(os.getenv("PORT", "8001"))
 DEBUG = os.getenv("DEBUG", "false").lower() == "true"
 
-# Permissive CORS for seamless local development across ports
-CORS_ORIGINS = [
+_DEFAULT_CORS_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:5174",
@@ -40,5 +39,11 @@ CORS_ORIGINS = [
     "http://127.0.0.1:8000",
     "http://localhost:8001",
     "http://127.0.0.1:8001",
-    "*",
 ]
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", ",".join(_DEFAULT_CORS_ORIGINS)).split(",")
+    if origin.strip()
+]
+if "*" in CORS_ORIGINS:
+    raise ValueError("CORS_ORIGINS must contain explicit origins, not '*'.")
