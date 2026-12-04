@@ -1,0 +1,272 @@
+[
+  {
+    "feature": "cat__Contract_Month-to-month",
+    "clean_name": "Month-to-Month Contract",
+    "mean_abs_shap": 0.62739
+  },
+  {
+    "feature": "num__tenure",
+    "clean_name": "Customer Tenure",
+    "mean_abs_shap": 0.39
+  },
+  {
+    "feature": "cat__OnlineSecurity_No",
+    "clean_name": "No Online Security",
+    "mean_abs_shap": 0.24669
+  },
+  {
+    "feature": "cat__InternetService_Fiber optic",
+    "clean_name": "Fiber Optic Internet",
+    "mean_abs_shap": 0.21568
+  },
+  {
+    "feature": "cat__TechSupport_No",
+    "clean_name": "No Technical Support",
+    "mean_abs_shap": 0.19613
+  },
+  {
+    "feature": "num__MonthlyCharges",
+    "clean_name": "Monthly Bill Amount",
+    "mean_abs_shap": 0.19535
+  },
+  {
+    "feature": "cat__PaymentMethod_Electronic check",
+    "clean_name": "Electronic Check Payment",
+    "mean_abs_shap": 0.16362
+  },
+  {
+    "feature": "cat__Contract_Two year",
+    "clean_name": "Two-Year Contract",
+    "mean_abs_shap": 0.1256
+  },
+  {
+    "feature": "cat__MultipleLines_No",
+    "clean_name": "MultipleLines No",
+    "mean_abs_shap": 0.10078
+  },
+  {
+    "feature": "num__TotalCharges",
+    "clean_name": "Lifetime Spend",
+    "mean_abs_shap": 0.09518
+  },
+  {
+    "feature": "cat__OnlineBackup_No",
+    "clean_name": "No Cloud Backup",
+    "mean_abs_shap": 0.08715
+  },
+  {
+    "feature": "num__TotalServices",
+    "clean_name": "Total Active Add-on Services",
+    "mean_abs_shap": 0.06358
+  },
+  {
+    "feature": "cat__PaperlessBilling_Yes",
+    "clean_name": "Paperless Billing Enabled",
+    "mean_abs_shap": 0.06141
+  },
+  {
+    "feature": "cat__PaperlessBilling_No",
+    "clean_name": "Paper Billing",
+    "mean_abs_shap": 0.05812
+  },
+  {
+    "feature": "cat__StreamingMovies_Yes",
+    "clean_name": "Streaming Movies Subscribed",
+    "mean_abs_shap": 0.0557
+  },
+  {
+    "feature": "num__SeniorCitizen",
+    "clean_name": "Senior Citizen Status",
+    "mean_abs_shap": 0.04123
+  },
+  {
+    "feature": "cat__Contract_One year",
+    "clean_name": "One-Year Contract",
+    "mean_abs_shap": 0.03506
+  },
+  {
+    "feature": "cat__StreamingTV_Yes",
+    "clean_name": "Streaming TV Subscribed",
+    "mean_abs_shap": 0.02819
+  },
+  {
+    "feature": "cat__Dependents_No",
+    "clean_name": "No Dependents",
+    "mean_abs_shap": 0.02056
+  },
+  {
+    "feature": "cat__TenureGroup_0-12",
+    "clean_name": "New Customer (0-12 Mo)",
+    "mean_abs_shap": 0.01679
+  },
+  {
+    "feature": "cat__Dependents_Yes",
+    "clean_name": "Has Dependents",
+    "mean_abs_shap": 0.01489
+  },
+  {
+    "feature": "cat__gender_Male",
+    "clean_name": "gender Male",
+    "mean_abs_shap": 0.01282
+  },
+  {
+    "feature": "cat__DeviceProtection_No",
+    "clean_name": "No Device Protection",
+    "mean_abs_shap": 0.01268
+  },
+  {
+    "feature": "cat__gender_Female",
+    "clean_name": "gender Female",
+    "mean_abs_shap": 0.00727
+  },
+  {
+    "feature": "cat__MultipleLines_No phone service",
+    "clean_name": "MultipleLines No phone service",
+    "mean_abs_shap": 0.00584
+  },
+  {
+    "feature": "cat__PaymentMethod_Mailed check",
+    "clean_name": "Mailed Check Payment",
+    "mean_abs_shap": 0.00559
+  },
+  {
+    "feature": "cat__ChargeBand_Medium",
+    "clean_name": "Medium Monthly Charge Tier",
+    "mean_abs_shap": 0.00472
+  },
+  {
+    "feature": "cat__OnlineSecurity_Yes",
+    "clean_name": "Active Online Security",
+    "mean_abs_shap": 0.00374
+  },
+  {
+    "feature": "cat__ChargeBand_High",
+    "clean_name": "High Monthly Charge Tier",
+    "mean_abs_shap": 0.00361
+  },
+  {
+    "feature": "cat__StreamingMovies_No",
+    "clean_name": "StreamingMovies No",
+    "mean_abs_shap": 0.00316
+  },
+  {
+    "feature": "cat__OnlineBackup_Yes",
+    "clean_name": "Active Cloud Backup",
+    "mean_abs_shap": 0.00269
+  },
+  {
+    "feature": "cat__MultipleLines_Yes",
+    "clean_name": "Multiple Phone Lines",
+    "mean_abs_shap": 0.00235
+  },
+  {
+    "feature": "cat__StreamingMovies_No internet service",
+    "clean_name": "StreamingMovies No internet service",
+    "mean_abs_shap": 0.00231
+  },
+  {
+    "feature": "cat__TenureGroup_13-24",
+    "clean_name": "Developing Customer (1-2 Yrs)",
+    "mean_abs_shap": 0.0019
+  },
+  {
+    "feature": "cat__StreamingTV_No",
+    "clean_name": "StreamingTV No",
+    "mean_abs_shap": 0.00181
+  },
+  {
+    "feature": "cat__TechSupport_Yes",
+    "clean_name": "Active Technical Support",
+    "mean_abs_shap": 0.0017
+  },
+  {
+    "feature": "cat__PaymentMethod_Credit card (automatic)",
+    "clean_name": "Automatic Credit Card",
+    "mean_abs_shap": 0.00167
+  },
+  {
+    "feature": "cat__DeviceProtection_Yes",
+    "clean_name": "Active Device Protection",
+    "mean_abs_shap": 0.00129
+  },
+  {
+    "feature": "cat__Partner_No",
+    "clean_name": "Single / No Partner",
+    "mean_abs_shap": 0.00091
+  },
+  {
+    "feature": "cat__PaymentMethod_Bank transfer (automatic)",
+    "clean_name": "Automatic Bank Transfer",
+    "mean_abs_shap": 0.00089
+  },
+  {
+    "feature": "cat__PhoneService_No",
+    "clean_name": "PhoneService No",
+    "mean_abs_shap": 0.00066
+  },
+  {
+    "feature": "cat__PhoneService_Yes",
+    "clean_name": "PhoneService Yes",
+    "mean_abs_shap": 0.00038
+  },
+  {
+    "feature": "cat__StreamingTV_No internet service",
+    "clean_name": "StreamingTV No internet service",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__TechSupport_No internet service",
+    "clean_name": "TechSupport No internet service",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__DeviceProtection_No internet service",
+    "clean_name": "DeviceProtection No internet service",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__OnlineBackup_No internet service",
+    "clean_name": "OnlineBackup No internet service",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__OnlineSecurity_No internet service",
+    "clean_name": "OnlineSecurity No internet service",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__InternetService_No",
+    "clean_name": "No Internet Service",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__InternetService_DSL",
+    "clean_name": "DSL Internet",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__TenureGroup_25-48",
+    "clean_name": "Established Customer (2-4 Yrs)",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__TenureGroup_49-72",
+    "clean_name": "Loyal Customer (4-6 Yrs)",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__Partner_Yes",
+    "clean_name": "Has Partner",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__ChargeBand_Low",
+    "clean_name": "Low Monthly Charge Tier",
+    "mean_abs_shap": 0.0
+  },
+  {
+    "feature": "cat__ChargeBand_Very High",
+    "clean_name": "Very High Monthly Charge Tier",
+    "mean_abs_shap": 0.0
+  }
+]

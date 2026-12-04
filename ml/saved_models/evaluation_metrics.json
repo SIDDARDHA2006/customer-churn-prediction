@@ -1,0 +1,640 @@
+{
+  "model_name": "Tuned Gradient Boosting",
+  "accuracy": 0.807,
+  "precision": 0.6735,
+  "recall": 0.5294,
+  "f1_score": 0.5928,
+  "roc_auc": 0.8467,
+  "pr_auc": 0.6607,
+  "confusion_matrix": {
+    "tn": 939,
+    "fp": 96,
+    "fn": 176,
+    "tp": 198,
+    "total": 1409
+  },
+  "classification_report": {
+    "0": {
+      "precision": 0.8422,
+      "recall": 0.9072,
+      "f1_score": 0.8735,
+      "support": 1035
+    },
+    "1": {
+      "precision": 0.6735,
+      "recall": 0.5294,
+      "f1_score": 0.5928,
+      "support": 374
+    },
+    "macro_avg": {
+      "precision": 0.7578,
+      "recall": 0.7183,
+      "f1_score": 0.7332
+    },
+    "weighted_avg": {
+      "precision": 0.7974,
+      "recall": 0.807,
+      "f1_score": 0.799
+    }
+  },
+  "roc_curve": [
+    {
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "x": 0.0029,
+      "y": 0.0615
+    },
+    {
+      "x": 0.0087,
+      "y": 0.0882
+    },
+    {
+      "x": 0.0126,
+      "y": 0.1176
+    },
+    {
+      "x": 0.0174,
+      "y": 0.2005
+    },
+    {
+      "x": 0.0213,
+      "y": 0.2299
+    },
+    {
+      "x": 0.0261,
+      "y": 0.2754
+    },
+    {
+      "x": 0.0329,
+      "y": 0.2888
+    },
+    {
+      "x": 0.0367,
+      "y": 0.3262
+    },
+    {
+      "x": 0.0415,
+      "y": 0.3529
+    },
+    {
+      "x": 0.0473,
+      "y": 0.3717
+    },
+    {
+      "x": 0.0551,
+      "y": 0.3877
+    },
+    {
+      "x": 0.0589,
+      "y": 0.4332
+    },
+    {
+      "x": 0.0705,
+      "y": 0.4599
+    },
+    {
+      "x": 0.0792,
+      "y": 0.4706
+    },
+    {
+      "x": 0.085,
+      "y": 0.4947
+    },
+    {
+      "x": 0.0918,
+      "y": 0.5187
+    },
+    {
+      "x": 0.0986,
+      "y": 0.5428
+    },
+    {
+      "x": 0.1034,
+      "y": 0.5588
+    },
+    {
+      "x": 0.1092,
+      "y": 0.5722
+    },
+    {
+      "x": 0.1179,
+      "y": 0.5882
+    },
+    {
+      "x": 0.1227,
+      "y": 0.6016
+    },
+    {
+      "x": 0.142,
+      "y": 0.615
+    },
+    {
+      "x": 0.1478,
+      "y": 0.631
+    },
+    {
+      "x": 0.1565,
+      "y": 0.6444
+    },
+    {
+      "x": 0.1614,
+      "y": 0.6551
+    },
+    {
+      "x": 0.1681,
+      "y": 0.6711
+    },
+    {
+      "x": 0.1749,
+      "y": 0.6845
+    },
+    {
+      "x": 0.1903,
+      "y": 0.6952
+    },
+    {
+      "x": 0.2029,
+      "y": 0.7139
+    },
+    {
+      "x": 0.2213,
+      "y": 0.7326
+    },
+    {
+      "x": 0.2261,
+      "y": 0.7487
+    },
+    {
+      "x": 0.2357,
+      "y": 0.7594
+    },
+    {
+      "x": 0.2531,
+      "y": 0.7727
+    },
+    {
+      "x": 0.2628,
+      "y": 0.7834
+    },
+    {
+      "x": 0.2744,
+      "y": 0.8021
+    },
+    {
+      "x": 0.2821,
+      "y": 0.8155
+    },
+    {
+      "x": 0.3082,
+      "y": 0.8289
+    },
+    {
+      "x": 0.3256,
+      "y": 0.8369
+    },
+    {
+      "x": 0.3362,
+      "y": 0.8529
+    },
+    {
+      "x": 0.3546,
+      "y": 0.8636
+    },
+    {
+      "x": 0.3604,
+      "y": 0.877
+    },
+    {
+      "x": 0.3942,
+      "y": 0.8877
+    },
+    {
+      "x": 0.4068,
+      "y": 0.9011
+    },
+    {
+      "x": 0.429,
+      "y": 0.9144
+    },
+    {
+      "x": 0.4686,
+      "y": 0.9251
+    },
+    {
+      "x": 0.4773,
+      "y": 0.9385
+    },
+    {
+      "x": 0.5082,
+      "y": 0.9492
+    },
+    {
+      "x": 0.543,
+      "y": 0.9626
+    },
+    {
+      "x": 0.6058,
+      "y": 0.9759
+    },
+    {
+      "x": 0.686,
+      "y": 0.9866
+    },
+    {
+      "x": 0.7237,
+      "y": 0.992
+    },
+    {
+      "x": 0.8435,
+      "y": 0.9973
+    },
+    {
+      "x": 0.9333,
+      "y": 0.9973
+    },
+    {
+      "x": 0.9546,
+      "y": 0.9973
+    },
+    {
+      "x": 0.9942,
+      "y": 1.0
+    },
+    {
+      "x": 1.0,
+      "y": 1.0
+    }
+  ],
+  "pr_curve": [
+    {
+      "x": 1.0,
+      "y": 0.2654
+    },
+    {
+      "x": 1.0,
+      "y": 0.2716
+    },
+    {
+      "x": 0.9973,
+      "y": 0.2769
+    },
+    {
+      "x": 0.9973,
+      "y": 0.2834
+    },
+    {
+      "x": 0.9973,
+      "y": 0.29
+    },
+    {
+      "x": 0.9973,
+      "y": 0.2963
+    },
+    {
+      "x": 0.9947,
+      "y": 0.3019
+    },
+    {
+      "x": 0.9947,
+      "y": 0.3087
+    },
+    {
+      "x": 0.9947,
+      "y": 0.3161
+    },
+    {
+      "x": 0.9947,
+      "y": 0.3238
+    },
+    {
+      "x": 0.992,
+      "y": 0.3307
+    },
+    {
+      "x": 0.9866,
+      "y": 0.3376
+    },
+    {
+      "x": 0.984,
+      "y": 0.3452
+    },
+    {
+      "x": 0.9813,
+      "y": 0.3532
+    },
+    {
+      "x": 0.9786,
+      "y": 0.3617
+    },
+    {
+      "x": 0.9733,
+      "y": 0.3695
+    },
+    {
+      "x": 0.9652,
+      "y": 0.3768
+    },
+    {
+      "x": 0.9626,
+      "y": 0.3867
+    },
+    {
+      "x": 0.9545,
+      "y": 0.3949
+    },
+    {
+      "x": 0.9465,
+      "y": 0.4036
+    },
+    {
+      "x": 0.9385,
+      "y": 0.4134
+    },
+    {
+      "x": 0.9225,
+      "y": 0.4197
+    },
+    {
+      "x": 0.9171,
+      "y": 0.4314
+    },
+    {
+      "x": 0.9011,
+      "y": 0.4388
+    },
+    {
+      "x": 0.8877,
+      "y": 0.448
+    },
+    {
+      "x": 0.8797,
+      "y": 0.4608
+    },
+    {
+      "x": 0.861,
+      "y": 0.4687
+    },
+    {
+      "x": 0.8422,
+      "y": 0.4773
+    },
+    {
+      "x": 0.8289,
+      "y": 0.4897
+    },
+    {
+      "x": 0.8155,
+      "y": 0.5041
+    },
+    {
+      "x": 0.7995,
+      "y": 0.5173
+    },
+    {
+      "x": 0.7701,
+      "y": 0.5246
+    },
+    {
+      "x": 0.7567,
+      "y": 0.5421
+    },
+    {
+      "x": 0.7246,
+      "y": 0.5497
+    },
+    {
+      "x": 0.7059,
+      "y": 0.5665
+    },
+    {
+      "x": 0.6872,
+      "y": 0.5854
+    },
+    {
+      "x": 0.6551,
+      "y": 0.5947
+    },
+    {
+      "x": 0.6283,
+      "y": 0.6104
+    },
+    {
+      "x": 0.6096,
+      "y": 0.6369
+    },
+    {
+      "x": 0.5775,
+      "y": 0.6526
+    },
+    {
+      "x": 0.5428,
+      "y": 0.6678
+    },
+    {
+      "x": 0.5053,
+      "y": 0.6823
+    },
+    {
+      "x": 0.4652,
+      "y": 0.696
+    },
+    {
+      "x": 0.4332,
+      "y": 0.7265
+    },
+    {
+      "x": 0.377,
+      "y": 0.7268
+    },
+    {
+      "x": 0.3369,
+      "y": 0.7545
+    },
+    {
+      "x": 0.2861,
+      "y": 0.7643
+    },
+    {
+      "x": 0.2353,
+      "y": 0.7788
+    },
+    {
+      "x": 0.1845,
+      "y": 0.8023
+    },
+    {
+      "x": 0.1176,
+      "y": 0.7719
+    },
+    {
+      "x": 0.0695,
+      "y": 0.8667
+    },
+    {
+      "x": 0.0,
+      "y": 1.0
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "cat__Contract_Month-to-month",
+      "clean_name": "Contract Month-to-month",
+      "importance": 0.3539
+    },
+    {
+      "feature": "num__tenure",
+      "clean_name": "tenure",
+      "importance": 0.14788
+    },
+    {
+      "feature": "cat__InternetService_Fiber optic",
+      "clean_name": "InternetService Fiber optic",
+      "importance": 0.08434
+    },
+    {
+      "feature": "num__TotalCharges",
+      "clean_name": "TotalCharges",
+      "importance": 0.0833
+    },
+    {
+      "feature": "num__MonthlyCharges",
+      "clean_name": "MonthlyCharges",
+      "importance": 0.08253
+    },
+    {
+      "feature": "cat__OnlineSecurity_No",
+      "clean_name": "OnlineSecurity No",
+      "importance": 0.07287
+    },
+    {
+      "feature": "cat__TechSupport_No",
+      "clean_name": "TechSupport No",
+      "importance": 0.04614
+    },
+    {
+      "feature": "cat__PaymentMethod_Electronic check",
+      "clean_name": "PaymentMethod Electronic check",
+      "importance": 0.0404
+    },
+    {
+      "feature": "cat__MultipleLines_No",
+      "clean_name": "MultipleLines No",
+      "importance": 0.01347
+    },
+    {
+      "feature": "cat__PaperlessBilling_No",
+      "clean_name": "PaperlessBilling No",
+      "importance": 0.01051
+    },
+    {
+      "feature": "cat__PaperlessBilling_Yes",
+      "clean_name": "PaperlessBilling Yes",
+      "importance": 0.00963
+    },
+    {
+      "feature": "cat__OnlineBackup_No",
+      "clean_name": "OnlineBackup No",
+      "importance": 0.00837
+    },
+    {
+      "feature": "cat__StreamingMovies_Yes",
+      "clean_name": "StreamingMovies Yes",
+      "importance": 0.00693
+    },
+    {
+      "feature": "num__SeniorCitizen",
+      "clean_name": "SeniorCitizen",
+      "importance": 0.00626
+    },
+    {
+      "feature": "cat__Contract_Two year",
+      "clean_name": "Contract Two year",
+      "importance": 0.00616
+    },
+    {
+      "feature": "cat__Contract_One year",
+      "clean_name": "Contract One year",
+      "importance": 0.00462
+    },
+    {
+      "feature": "cat__TenureGroup_0-12",
+      "clean_name": "TenureGroup 0-12",
+      "importance": 0.00264
+    },
+    {
+      "feature": "cat__Dependents_No",
+      "clean_name": "Dependents No",
+      "importance": 0.0018
+    },
+    {
+      "feature": "cat__StreamingTV_Yes",
+      "clean_name": "StreamingTV Yes",
+      "importance": 0.00176
+    },
+    {
+      "feature": "cat__gender_Male",
+      "clean_name": "gender Male",
+      "importance": 0.00169
+    }
+  ],
+  "models_comparison": [
+    {
+      "Model": "Tuned Gradient Boosting",
+      "Accuracy": 80.7,
+      "Precision": 67.35,
+      "Recall": 52.94,
+      "F1-Score": 59.28,
+      "ROC-AUC": 84.67
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Accuracy": 80.55,
+      "Precision": 66.89,
+      "Recall": 52.94,
+      "F1-Score": 59.1,
+      "ROC-AUC": 84.35
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 79.77,
+      "Precision": 64.78,
+      "Recall": 52.14,
+      "F1-Score": 57.78,
+      "ROC-AUC": 84.22
+    },
+    {
+      "Model": "Random Forest",
+      "Accuracy": 77.86,
+      "Precision": 60.4,
+      "Recall": 48.13,
+      "F1-Score": 53.57,
+      "ROC-AUC": 81.94
+    },
+    {
+      "Model": "SVM",
+      "Accuracy": 79.13,
+      "Precision": 65.15,
+      "Recall": 45.99,
+      "F1-Score": 53.92,
+      "ROC-AUC": 79.32
+    },
+    {
+      "Model": "KNN",
+      "Accuracy": 75.37,
+      "Precision": 53.62,
+      "Recall": 53.48,
+      "F1-Score": 53.55,
+      "ROC-AUC": 77.97
+    },
+    {
+      "Model": "Decision Tree",
+      "Accuracy": 72.04,
+      "Precision": 47.4,
+      "Recall": 48.66,
+      "F1-Score": 48.02,
+      "ROC-AUC": 64.55
+    }
+  ]
+}
